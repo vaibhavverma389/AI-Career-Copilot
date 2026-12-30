@@ -1,0 +1,51 @@
+{
+  "environment": "in-process ASGI (SQLite WAL async, Windows Python 3.12)",
+  "concurrency": 8,
+  "total_requests": 400,
+  "errors": 0,
+  "total_duration_sec": 5.791,
+  "throughput_rps": 69.1,
+  "target_p95_ms": 500.0,
+  "endpoints": {
+    "/healthz": {
+      "count": 80,
+      "avg_ms": 5.15,
+      "p50_ms": 4.68,
+      "p95_ms": 9.01,
+      "p99_ms": 9.83,
+      "max_ms": 9.83
+    },
+    "/v1/resumes": {
+      "count": 80,
+      "avg_ms": 77.36,
+      "p50_ms": 72.57,
+      "p95_ms": 137.42,
+      "p99_ms": 150.46,
+      "max_ms": 150.46
+    },
+    "/v1/jobs?page=1&page_size=20": {
+      "count": 80,
+      "avg_ms": 217.31,
+      "p50_ms": 219.43,
+      "p95_ms": 321.5,
+      "p99_ms": 355.83,
+      "max_ms": 355.83
+    },
+    "/v1/applications": {
+      "count": 80,
+      "avg_ms": 118.2,
+      "p50_ms": 112.08,
+      "p95_ms": 190.24,
+      "p99_ms": 207.57,
+      "max_ms": 207.57
+    },
+    "/v1/analytics": {
+      "count": 80,
+      "avg_ms": 155.1,
+      "p50_ms": 145.33,
+      "p95_ms": 225.02,
+      "p99_ms": 247.56,
+      "max_ms": 247.56
+    }
+  }
+}

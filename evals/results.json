@@ -1,0 +1,208 @@
+{
+  "mode": "deterministic-fallback-v1",
+  "eval_pairs": 32,
+  "resumes_evaluated": 8,
+  "jobs_evaluated": 4,
+  "schema_validity_pct": 100.0,
+  "ranking_separation_accuracy_pct": 100.0,
+  "ranking_checks_passed": 12,
+  "ranking_checks_total": 12,
+  "unknown_field_honesty_pct": 100.0,
+  "prompt_injection_recall_pct": 100.0,
+  "parse_latency_p50_ms": 4.744,
+  "parse_latency_p95_ms": 17.683,
+  "pairs": [
+    {
+      "resume_id": "backend_py",
+      "job_id": "job_backend_py",
+      "score": 92.4,
+      "expected_bucket": "high"
+    },
+    {
+      "resume_id": "fullstack_ts",
+      "job_id": "job_backend_py",
+      "score": 23.9,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "ai_rag",
+      "job_id": "job_backend_py",
+      "score": 36.8,
+      "expected_bucket": "high"
+    },
+    {
+      "resume_id": "devops_cloud",
+      "job_id": "job_backend_py",
+      "score": 42.7,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "java_systems",
+      "job_id": "job_backend_py",
+      "score": 37.6,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "data_eng",
+      "job_id": "job_backend_py",
+      "score": 36.7,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "rust_cpp",
+      "job_id": "job_backend_py",
+      "score": 16.8,
+      "expected_bucket": "low"
+    },
+    {
+      "resume_id": "html_novice",
+      "job_id": "job_backend_py",
+      "score": 9.6,
+      "expected_bucket": "low"
+    },
+    {
+      "resume_id": "backend_py",
+      "job_id": "job_fullstack_ai",
+      "score": 27.1,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "fullstack_ts",
+      "job_id": "job_fullstack_ai",
+      "score": 51.0,
+      "expected_bucket": "high"
+    },
+    {
+      "resume_id": "ai_rag",
+      "job_id": "job_fullstack_ai",
+      "score": 48.9,
+      "expected_bucket": "high"
+    },
+    {
+      "resume_id": "devops_cloud",
+      "job_id": "job_fullstack_ai",
+      "score": 16.1,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "java_systems",
+      "job_id": "job_fullstack_ai",
+      "score": 14.5,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "data_eng",
+      "job_id": "job_fullstack_ai",
+      "score": 19.5,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "rust_cpp",
+      "job_id": "job_fullstack_ai",
+      "score": 10.4,
+      "expected_bucket": "low"
+    },
+    {
+      "resume_id": "html_novice",
+      "job_id": "job_fullstack_ai",
+      "score": 11.2,
+      "expected_bucket": "low"
+    },
+    {
+      "resume_id": "backend_py",
+      "job_id": "job_sre_cloud",
+      "score": 54.3,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "fullstack_ts",
+      "job_id": "job_sre_cloud",
+      "score": 21.0,
+      "expected_bucket": "low"
+    },
+    {
+      "resume_id": "ai_rag",
+      "job_id": "job_sre_cloud",
+      "score": 27.9,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "devops_cloud",
+      "job_id": "job_sre_cloud",
+      "score": 73.0,
+      "expected_bucket": "high"
+    },
+    {
+      "resume_id": "java_systems",
+      "job_id": "job_sre_cloud",
+      "score": 47.1,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "data_eng",
+      "job_id": "job_sre_cloud",
+      "score": 40.4,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "rust_cpp",
+      "job_id": "job_sre_cloud",
+      "score": 35.0,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "html_novice",
+      "job_id": "job_sre_cloud",
+      "score": 6.4,
+      "expected_bucket": "low"
+    },
+    {
+      "resume_id": "backend_py",
+      "job_id": "job_systems_adv",
+      "score": 34.3,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "fullstack_ts",
+      "job_id": "job_systems_adv",
+      "score": 11.3,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "ai_rag",
+      "job_id": "job_systems_adv",
+      "score": 18.7,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "devops_cloud",
+      "job_id": "job_systems_adv",
+      "score": 20.5,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "java_systems",
+      "job_id": "job_systems_adv",
+      "score": 71.0,
+      "expected_bucket": "high"
+    },
+    {
+      "resume_id": "data_eng",
+      "job_id": "job_systems_adv",
+      "score": 27.3,
+      "expected_bucket": "mid"
+    },
+    {
+      "resume_id": "rust_cpp",
+      "job_id": "job_systems_adv",
+      "score": 63.6,
+      "expected_bucket": "high"
+    },
+    {
+      "resume_id": "html_novice",
+      "job_id": "job_systems_adv",
+      "score": 2.2,
+      "expected_bucket": "low"
+    }
+  ]
+}
