@@ -13,7 +13,11 @@ from app.schemas.match import (
     RelevantProjectMatch,
 )
 from app.schemas.resume import ExtractedResumeData
-from app.services.gemini_adapter import FALLBACK_EMBEDDING_MODEL, FALLBACK_MODEL_VERSION, GeminiProviderAdapter
+from app.services.gemini_adapter import (
+    FALLBACK_EMBEDDING_MODEL,
+    FALLBACK_MODEL_VERSION,
+    GeminiProviderAdapter,
+)
 from app.services.skill_taxonomy import (
     canonicalize_skill_name,
     cosine_similarity,

@@ -1,8 +1,6 @@
-from typing import Any, Generic, Literal, TypeVar
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
-
-T = TypeVar("T")
 
 ApplicationStatus = Literal[
     "saved",
@@ -40,7 +38,7 @@ DraftType = Literal[
 ApprovalStatus = Literal["pending_review", "approved", "rejected"]
 
 
-class PaginatedResponse(BaseModel, Generic[T]):
+class PaginatedResponse[T](BaseModel):
     items: list[T]
     total: int = Field(ge=0)
     page: int = Field(ge=1)

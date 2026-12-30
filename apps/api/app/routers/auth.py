@@ -1,3 +1,4 @@
+import contextlib
 import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -278,7 +279,10 @@ async def confirm_password_reset(
     t_hash = hash_token(payload.token.strip())
     res = await db.execute(select(AuthCredential).where(AuthCredential.reset_token_hash == t_hash))
     cred = res.scalar_one_or_none()
-    if cred is None or (cred.reset_token_expires_at and cred.reset_token_expires_at < datetime.now(UTC)):
+    expires_at = cred.reset_token_expires_at if cred else None
+    if expires_at is not None and expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=UTC)
+    if cred is None or (expires_at is not None and expires_at < datetime.now(UTC)):
         raise AppError("invalid_token", "Password reset token is invalid or expired.", 400)
     cred.password_hash = hash_password(payload.new_password)
     cred.reset_token_hash = None
@@ -385,9 +389,7 @@ async def delete_account_and_data(
             await db.delete(cred)
             await db.commit()
     for key in storage_keys:
-        try:
+        with contextlib.suppress(Exception):
             await storage.delete_object(key)
-        except Exception:
-            pass
     _ = decode_and_verify_jwt  # keep symbol referenced
     return MessageResponse(message="Account and all associated personal data have been permanently deleted.")

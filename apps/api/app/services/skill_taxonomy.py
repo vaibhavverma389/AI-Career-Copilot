@@ -120,13 +120,12 @@ def extract_skills_from_text(text: str) -> list[str]:
                     if re.search(r"\b(?:Go|Golang)\b", text):
                         matched = True
                         break
-                elif alias in ("ts", "js", "py", "ml"):
-                    if re.search(rf"\b{re.escape(alias)}\b", lower_text):
-                        # Avoid matching generic "py" in file paths unless clearly tech context
-                        if alias == "py" and not re.search(r"\b(?:python|\.py\b)", lower_text):
-                            continue
-                        matched = True
-                        break
+                elif alias in ("ts", "js", "py", "ml") and re.search(rf"\b{re.escape(alias)}\b", lower_text):
+                    # Avoid matching generic "py" in file paths unless clearly tech context
+                    if alias == "py" and not re.search(r"\b(?:python|\.py\b)", lower_text):
+                        continue
+                    matched = True
+                    break
                 continue
             escaped = re.escape(alias)
             if alias in ("c++",):

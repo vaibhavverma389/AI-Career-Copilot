@@ -101,11 +101,11 @@ class GeminiProviderAdapter:
                     response_schema=schema_cls,
                 )
 
-                def _invoke() -> Any:
+                def _invoke(cfg: Any = config) -> Any:
                     return client.models.generate_content(
                         model=self.settings.gemini_chat_model,
                         contents=prompt,
-                        config=config,
+                        config=cfg,
                     )
 
                 response = await asyncio.wait_for(
@@ -145,11 +145,11 @@ class GeminiProviderAdapter:
                     temperature=temperature,
                 )
 
-                def _invoke() -> Any:
+                def _invoke(cfg: Any = config) -> Any:
                     return client.models.generate_content(
                         model=self.settings.gemini_chat_model,
                         contents=prompt,
-                        config=config,
+                        config=cfg,
                     )
 
                 response = await asyncio.wait_for(
@@ -565,18 +565,33 @@ def deterministic_parse_job(raw_description: str) -> ExtractedJobData:
             if len(line) < 60 or line.endswith(":"):
                 current_bucket = "preferred"
                 continue
-        elif any(k in low for k in ("requirements", "qualifications", "must have", "required skills")):
-            if len(line) < 60 or line.endswith(":"):
-                current_bucket = "required"
-                continue
+        elif any(
+            k in low for k in ("requirements", "qualifications", "must have", "required skills")
+        ) and (len(line) < 60 or line.endswith(":")):
+            current_bucket = "required"
+            continue
         if current_bucket == "preferred":
             preferred_block.append(line)
         else:
             required_block.append(line)
 
-        if any(k in low for k in ("graduat", "class of", "batch", "2025", "2026", "2027", "2028", "bachelor", "degree", "work authorization", "visa")):
-            if len(line) <= 220:
-                eligibility_constraints.append(line.lstrip("•-* ").strip())
+        if any(
+            k in low
+            for k in (
+                "graduat",
+                "class of",
+                "batch",
+                "2025",
+                "2026",
+                "2027",
+                "2028",
+                "bachelor",
+                "degree",
+                "work authorization",
+                "visa",
+            )
+        ) and len(line) <= 220:
+            eligibility_constraints.append(line.lstrip("•-* ").strip())
 
     req_skills = extract_skills_from_text("\n".join(required_block))
     pref_skills = [s for s in extract_skills_from_text("\n".join(preferred_block)) if s not in req_skills]

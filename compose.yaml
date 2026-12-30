@@ -1,0 +1,69 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: career_copilot_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_dev_only}
+      POSTGRES_DB: ai_career_copilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./supabase/migrations/202612300001_initial_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./supabase/migrations/202612300002_rls_and_storage.sql:/docker-entrypoint-initdb.d/02_rls.sql:ro
+      - ./supabase/seed.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_career_copilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: career_copilot_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      AUTH_MODE: ${AUTH_MODE:-local_demo}
+      LOCAL_JWT_SECRET: ${LOCAL_JWT_SECRET:-change-this-32-char-local-secret-value}
+      ENABLE_DEMO_MODE: ${ENABLE_DEMO_MODE:-true}
+      DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres_dev_only}@db:5432/ai_career_copilot
+      ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_PATH: /tmp/career_copilot_storage
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-2.5-flash}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+        NEXT_PUBLIC_AUTH_MODE: ${AUTH_MODE:-local_demo}
+        NEXT_PUBLIC_ENABLE_DEMO_MODE: ${ENABLE_DEMO_MODE:-true}
+    container_name: career_copilot_web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

@@ -1,3 +1,4 @@
+import contextlib
 import uuid
 
 from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile, status
@@ -349,8 +350,6 @@ async def delete_resume(
     await db.delete(resume)
     await db.commit()
     if key:
-        try:
+        with contextlib.suppress(Exception):
             await storage.delete_object(key)
-        except Exception:
-            pass
     return MessageResponse(message="Résumé deleted successfully.")

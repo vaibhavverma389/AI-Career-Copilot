@@ -29,7 +29,12 @@ class CareerRepository:
 
     # --- Profile & Preferences ---
     async def get_profile(self, user_id: uuid.UUID) -> Profile | None:
-        stmt = select(Profile).options(selectinload(Profile.preferences)).where(Profile.id == user_id)
+        stmt = (
+            select(Profile)
+            .options(selectinload(Profile.preferences))
+            .where(Profile.id == user_id)
+            .execution_options(populate_existing=True)
+        )
         res = await self.db.execute(stmt)
         return res.scalar_one_or_none()
 
@@ -76,6 +81,7 @@ class CareerRepository:
             select(Resume)
             .options(selectinload(Resume.chunks))
             .where(Resume.id == resume_id, Resume.user_id == user_id)
+            .execution_options(populate_existing=True)
         )
         res = await self.db.execute(stmt)
         return res.scalar_one_or_none()
@@ -166,6 +172,7 @@ class CareerRepository:
             select(Job)
             .options(selectinload(Job.requirements))
             .where(Job.id == job_id, Job.user_id == user_id)
+            .execution_options(populate_existing=True)
         )
         res = await self.db.execute(stmt)
         return res.scalar_one_or_none()
@@ -195,6 +202,7 @@ class CareerRepository:
             select(Application)
             .options(selectinload(Application.events))
             .where(Application.id == app_id, Application.user_id == user_id)
+            .execution_options(populate_existing=True)
         )
         res = await self.db.execute(stmt)
         return res.scalar_one_or_none()
