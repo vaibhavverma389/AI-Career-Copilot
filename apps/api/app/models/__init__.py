@@ -1,0 +1,33 @@
+from app.models.entities import (
+    AnalysisRun,
+    Application,
+    ApplicationEvent,
+    AuthCredential,
+    Draft,
+    EvidenceChunk,
+    IdempotencyKey,
+    Job,
+    JobRequirement,
+    Match,
+    Profile,
+    Resume,
+    Skill,
+    UserPreference,
+)
+
+__all__ = [
+    "AnalysisRun",
+    "Application",
+    "ApplicationEvent",
+    "AuthCredential",
+    "Draft",
+    "EvidenceChunk",
+    "IdempotencyKey",
+    "Job",
+    "JobRequirement",
+    "Match",
+    "Profile",
+    "Resume",
+    "Skill",
+    "UserPreference",
+]
