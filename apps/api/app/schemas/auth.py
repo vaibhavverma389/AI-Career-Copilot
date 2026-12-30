@@ -48,7 +48,7 @@ class UserPreferenceData(BaseModel):
     target_roles: list[str] = Field(default_factory=list)
     preferred_locations: list[str] = Field(default_factory=list)
     work_modes: list[Literal["remote", "hybrid", "onsite"]] = Field(
-        default_factory=lambda: ["remote", "hybrid"]
+        default=["remote", "hybrid"]
     )
     expected_compensation_min: int | None = Field(default=None, ge=0)
     expected_compensation_max: int | None = Field(default=None, ge=0)

@@ -430,8 +430,16 @@ class ResumeService:
 
         data = parsed_data or ExtractedResumeData.model_validate(resume.parsed_data or {})
         if confirm_all:
-            for item in [*data.education, *data.work_experience, *data.internships, *data.projects, *data.certifications]:
-                item.verified = True
+            for edu in data.education:
+                edu.verified = True
+            for exp in data.work_experience:
+                exp.verified = True
+            for intern in data.internships:
+                intern.verified = True
+            for proj in data.projects:
+                proj.verified = True
+            for cert in data.certifications:
+                cert.verified = True
         resume.parsed_data = data.model_dump()
         resume.quality_report = compute_quality_report(data, resume.raw_text).model_dump()
         resume.is_verified = True

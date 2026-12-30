@@ -45,7 +45,7 @@ Achievements
 • Finalist among 180 teams at Campus Systems Hackathon 2026
 """
 
-SYNTHETIC_JOBS = [
+SYNTHETIC_JOBS: list[dict[str, str | int]] = [
     {
         "company_name": "Meridian Systems [DEMO]",
         "title": "Software Engineer Intern — Backend Platform",

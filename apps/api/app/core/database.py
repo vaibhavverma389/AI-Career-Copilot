@@ -17,10 +17,13 @@ from sqlalchemy.orm import DeclarativeBase
 
 from app.core.config import Settings, get_settings
 
+PGVector: Any = None
 try:
-    from pgvector.sqlalchemy import Vector as PGVector
+    from pgvector.sqlalchemy import Vector as _ImportedPGVector
+
+    PGVector = _ImportedPGVector
 except ImportError:  # pragma: no cover
-    PGVector = None
+    pass
 
 
 class Base(DeclarativeBase):
