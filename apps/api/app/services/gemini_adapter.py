@@ -399,7 +399,7 @@ def _split_resume_sections(raw_text: str) -> dict[str, list[str]]:
 
 def _extract_metrics(text: str) -> list[str]:
     metric_pattern = re.compile(
-        r"\b\d+(?:\.\d+)?\s*(?:%|ms|s\b|x\b|k\b|m\b|req/s|rps|users|queries|records|ms\s+p95|\+)",
+        r"\b\d+(?:\.\d+)?\s*(?:%|ms\b|s\b|x\b|k\b|m\b|req/s\b|rps\b|users\b|queries\b|records\b|\+)",
         re.IGNORECASE,
     )
     metrics: list[str] = []
